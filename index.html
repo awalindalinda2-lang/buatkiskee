@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kejutan Lucu & Aesthetic untuk Pacar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatUp 6s infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+    button {
+      background: #fff;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe0e6;
+    }
+    .video-preview {
+      margin-top: 20px;
+      border: 3px solid #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    iframe {
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hai Kiskee 💖</h1>
+  <p>Aku bikin web lucu ini buat bikin kamu senyum 😘</p>
+  <div>
+    <button onclick="alert('Kamu lucu banget 😍')">Mulai Kejutan!</button>
+    <button onclick="triggerHug()">Kirim Peluk</button>
+    <button onclick="toggleMusic()">Kirim Lagu Cinta</button>
+  </div>
+
+  <!-- Preview Instagram Reels langsung tampil -->
+  <div class="video-preview">
+    <iframe src="https://www.instagram.com/reel/DNuO13WZp-w/embed" width="350" height="500" allowfullscreen></iframe>
+  </div>
+
+  <audio id="loveSong" loop>
+    <source src="https://cdn.jsdelivr.net/gh/anars/blank-audio@master/1-second-of-silence.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Bikin banyak hati melayang
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    const heartInterval = setInterval(createHeart, 500);
+
+    // Confetti sederhana untuk efek peluk
+    function triggerHug(){
+      for(let i=0;i<30;i++){
+        setTimeout(()=>createFloatingConfetti(), i*20);
+      }
+      alert('Peluk virtual terkirim! 🤗');
+    }
+
+    function createFloatingConfetti(){
+      const el = document.createElement('div');
+      el.style.position='fixed';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.bottom = '-20px';
+      el.style.width='10px';
+      el.style.height='10px';
+      el.style.background = ['#ff7ab6','#ffd86b','#7ad3ff','#c7ffb2'][Math.floor(Math.random()*4)];
+      el.style.opacity='0.9';
+      el.style.transform = 'rotate('+ (Math.random()*360) +'deg)';
+      el.style.borderRadius='2px';
+      el.style.transition = 'transform 2.5s linear, bottom 2.5s linear, opacity 2.5s ease';
+      document.body.appendChild(el);
+      requestAnimationFrame(()=>{
+        el.style.bottom = (window.innerHeight + 50) * 0.7 + 'px';
+        el.style.transform = 'translateY(-' + (window.innerHeight * 1.2) + 'px) rotate(360deg)';
+        el.style.opacity='0';
+      });
+      setTimeout(()=>el.remove(), 2600);
+    }
+
+    // Musik love (sampel pendek, ganti dengan link lagu jika mau)
+    const loveSong = document.getElementById('loveSong');
+    function toggleMusic(){
+      if (loveSong.paused){ loveSong.play(); } else { loveSong.pause(); }
+    }
+  </script>
+</body>
+</html>
